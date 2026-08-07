@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartVote AI - Voter Verification</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(rgba(15, 10, 30, 0.6), rgba(30, 15, 60, 0.7)),
+                        url("https://images.unsplash.com/photo-1541873676-a18131494184?q=80&w=2070&auto=format&fit=crop") no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .top-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .badge {
+            background: rgba(255, 215, 0, 0.2);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            color: #ffd700;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 440px;
+            background: rgba(20, 15, 40, 0.8);
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            text-align: center;
+            box-sizing: border-box;
+            z-index: 10;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #ffd700;
+            font-size: 26px;
+            margin-bottom: 8px;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
+        p {
+            color: #b8c6db;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: #e2e8f0;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input::placeholder {
+            color: #8899aa;
+        }
+
+        input:focus {
+            border-color: #ffd700;
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .btn {
+            width: 100%;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 15px;
+            box-shadow: 0 4px 20px rgba(238, 90, 36, 0.4);
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.95;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 25px rgba(238, 90, 36, 0.5);
+        }
+
+        .links {
+            margin-top: 25px;
+            font-size: 13px;
+        }
+
+        .links a {
+            color: #ffd700;
+            text-decoration: none;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 15px;
+            width: 100%;
+            text-align: center;
+            font-size: 11px;
+            color: #b8c6db;
+            background: rgba(0,0,0,0.3);
+            padding: 8px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="brand">
+            <span>🛡️</span> SmartVote AI
+        </div>
+        <div class="badge">Anti-Fraud Engine Active</div>
+    </div>
+
+    <div class="login-box">
+        <h2>Voter Verification</h2>
+        <p>Enter your credentials to verify eligibility & request OTP.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div style="background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); padding: 10px; font-size: 12px; border-radius: 8px; margin-bottom: 15px;">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form action="/verify-voter" method="POST">
+            <div class="form-group">
+                <label>Voter ID Card Number</label>
+                <input type="text" name="voter_id" required placeholder="e.g. VOTER101">
+            </div>
+            <div class="form-group">
+                <label>Aadhaar Number (12 Digits)</label>
+                <input type="text" name="aadhaar" maxlength="12" required placeholder="12-digit number">
+            </div>
+            <button type="submit" class="btn">Verify & Send OTP →</button>
+        </form>
+
+        <div class="links">
+            <a href="/register">Don't have an ID? Register New Voter</a><br><br>
+            <a href="/admin" style="color: #f87171;">🔒 Portal Admin Login</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2026 Smart Anti-Fraud Voting System | Single Vote Guaranteed by Software Verification Logic
+    </div>
+
+</body>
+</html>

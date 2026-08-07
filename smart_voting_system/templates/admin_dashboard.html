@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h2 class="hero-title" style="margin: 0;">Election Monitoring Dashboard</h2>
+        <a href="{{ url_for('admin_logout') }}" class="btn btn-primary" style="background: var(--accent-rose); width: auto; padding: 0.5rem 1rem;">Logout</a>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+        <div style="background: rgba(15, 23, 42, 0.6); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--glass-border);">
+            <div style="color: var(--text-muted); font-size: 0.85rem;">Total Registered Voters</div>
+            <div style="font-size: 1.8rem; font-weight: 800;">{{ total_voters }}</div>
+        </div>
+        <div style="background: rgba(15, 23, 42, 0.6); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--glass-border);">
+            <div style="color: var(--text-muted); font-size: 0.85rem;">Votes Cast</div>
+            <div style="font-size: 1.8rem; font-weight: 800; color: #34d399;">{{ voted_count }}</div>
+        </div>
+    </div>
+
+    <h3 style="margin-bottom: 1rem;">Live Tally Results</h3>
+    <table class="table-custom" style="margin-bottom: 2.5rem;">
+        <thead>
+            <tr>
+                <th>Symbol</th>
+                <th>Candidate Name</th>
+                <th>Party</th>
+                <th>Total Votes</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for candidate in candidates %}
+            <tr>
+                <td style="font-size: 1.5rem;">{{ candidate.symbol }}</td>
+                <td><strong>{{ candidate.name }}</strong></td>
+                <td>{{ candidate.party }}</td>
+                <td style="font-weight: 800; font-size: 1.1rem; color: var(--accent-cyan);">{{ candidate.votes }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3 style="margin-bottom: 1rem;">Security & Fraud Audit Logs (Last 20)</h3>
+    <table class="table-custom">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Voter ID</th>
+                <th>Attempt Type</th>
+                <th>IP Address</th>
+                <th>Status</th>
+                <th>Timestamp</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in audit_logs %}
+            <tr>
+                <td>#{{ log.id }}</td>
+                <td>{{ log.voter_id }}</td>
+                <td><code>{{ log.attempt_type }}</code></td>
+                <td>{{ log.ip_address }}</td>
+                <td>
+                    {% if 'SUCCESS' in log.status or 'AUTH_SUCCESS' in log.status %}
+                        <span class="badge-status badge-success">{{ log.status }}</span>
+                    {% else %}
+                        <span class="badge-status badge-danger">{{ log.status }}</span>
+                    {% endif %}
+                </td>
+                <td>{{ log.timestamp }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

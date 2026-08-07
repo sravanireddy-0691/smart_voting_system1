@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+        <div>
+            <h2 class="hero-title" style="margin: 0;">Official Digital Ballot</h2>
+            <p class="hero-subtitle" style="margin: 0;">Welcome, <strong>{{ voter_name }}</strong></p>
+        </div>
+        <span class="badge-sec" style="background: rgba(16, 185, 129, 0.2); color: #34d399; border-color: rgba(16, 185, 129, 0.4);">
+            Authentication Verified
+        </span>
+    </div>
+
+    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Please select your preferred candidate. You can only cast your vote <strong>ONCE</strong>.</p>
+
+    <div class="grid-candidates">
+        {% for candidate in candidates %}
+        <div class="candidate-card" onclick="castVote('{{ candidate.id }}', '{{ candidate.name }}')">
+            <div class="candidate-symbol">{{ candidate.symbol }}</div>
+            <div class="candidate-name">{{ candidate.name }}</div>
+            <div class="candidate-party">{{ candidate.party }}</div>
+            <button class="btn btn-primary" style="padding: 0.5rem; font-size: 0.85rem;">Vote Now</button>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

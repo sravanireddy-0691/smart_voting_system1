@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card" style="max-width: 450px; margin: 0 auto; text-align: center;">
+    <h2 class="hero-title">OTP Verification</h2>
+    <p class="hero-subtitle">Authentication required for secure voting</p>
+
+    <div class="alert alert-warning" style="text-align: left; font-size: 0.85rem;">
+        <strong>📱 Simulated SMS Engine:</strong><br>
+        OTP sent to mobile ending in ******{{ mobile[-4:] }}.<br>
+        Your OTP is: <span style="font-size: 1.1rem; font-weight: 800; color: #fff;">{{ demo_otp }}</span>
+    </div>
+
+    <form action="{{ url_for('confirm_otp') }}" method="POST">
+        <div class="form-group">
+            <input type="text" name="otp" class="form-input" placeholder="Enter 6-Digit OTP" style="text-align: center; font-size: 1.25rem; letter-spacing: 4px;" maxlength="6" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Confirm & Proceed to Ballot
+        </button>
+    </form>
+</div>
+{% endblock %}
